@@ -1,13 +1,14 @@
 import mongoose from "mongoose";
 
 export const connectDB = async () => {
-    try {
-        mongoose.connect(process.env.MONGO_URI as string, {
-            dbName: "Spotify",
-        }
-    );
-     console.log("MongoDB database connected successfully.");
-    } catch (error) {
-        console.log(error);
-    }
+    const mongoUri = process.env.MONGO_URI!;
+if (!mongoUri) throw new Error("MONGO_URI not defined");
+
+mongoose.connect(mongoUri, {
+   tls: true,                        
+  tlsAllowInvalidCertificates: false,
+  serverSelectionTimeoutMS: 5000    
+})
+.then(() => console.log("MongoDB connected"))
+.catch(err => console.error("MongoDB connection error:", err));
 }
